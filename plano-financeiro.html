@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano Financeiro — Antônio e Clarice Fernandes</title>
+<style>
+  :root {
+    --azul: #1a3a5c;
+    --azul-claro: #2d6a9f;
+    --dourado: #b8860b;
+    --cinza-claro: #f5f7fa;
+    --cinza-borda: #dde3ea;
+    --texto: #2c2c2c;
+    --verde: #1e6b3c;
+    --vermelho: #8b1a1a;
+    --amarelo-bg: #fffde7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--texto);
+    background: #fff;
+  }
+
+  /* CAPA */
+  .capa {
+    background: linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 80px 40px;
+    page-break-after: always;
+  }
+  .capa .logo { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; opacity: 0.8; margin-bottom: 60px; }
+  .capa h1 { font-size: 38px; font-weight: normal; letter-spacing: 1px; margin-bottom: 16px; }
+  .capa .clientes { font-size: 20px; opacity: 0.9; margin-bottom: 60px; }
+  .capa .linha-ouro { width: 60px; height: 3px; background: var(--dourado); margin: 0 auto 60px; }
+  .capa .elaborado { font-size: 13px; opacity: 0.75; }
+  .capa .elaborado strong { display: block; font-size: 15px; opacity: 1; margin-top: 4px; }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 48px; }
+
+  /* ÍNDICE */
+  .indice { background: var(--cinza-claro); border-left: 4px solid var(--azul); padding: 32px 40px; margin-bottom: 48px; border-radius: 0 6px 6px 0; }
+  .indice h2 { color: var(--azul); margin-bottom: 20px; font-size: 18px; }
+  .indice ol { padding-left: 20px; }
+  .indice li { margin-bottom: 6px; }
+  .indice a { color: var(--azul-claro); text-decoration: none; }
+  .indice a:hover { text-decoration: underline; }
+  .indice .sub { list-style: none; padding-left: 20px; margin-top: 4px; }
+  .indice .sub li::before { content: "– "; color: var(--dourado); }
+
+  /* SEÇÕES */
+  .secao { margin-bottom: 60px; }
+  .secao-titulo {
+    color: var(--azul);
+    font-size: 24px;
+    font-weight: normal;
+    border-bottom: 2px solid var(--dourado);
+    padding-bottom: 10px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .secao-titulo .num {
+    background: var(--azul);
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+
+  h3 { color: var(--azul); font-size: 18px; margin: 32px 0 14px; }
+  h4 { color: var(--azul-claro); font-size: 15px; margin: 24px 0 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  h5 { color: var(--texto); font-size: 14px; margin: 18px 0 8px; }
+
+  p { margin-bottom: 14px; }
+  ul, ol { padding-left: 24px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; }
+
+  /* TABELAS */
+  .table-wrap { overflow-x: auto; margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead tr { background: var(--azul); color: #fff; }
+  thead th { padding: 10px 14px; text-align: left; font-weight: normal; letter-spacing: 0.3px; }
+  tbody tr:nth-child(even) { background: var(--cinza-claro); }
+  tbody td { padding: 9px 14px; border-bottom: 1px solid var(--cinza-borda); vertical-align: top; }
+  tbody tr:last-child td { font-weight: bold; background: #e8eef5; }
+  .no-bold tbody tr:last-child td { font-weight: normal; background: transparent; }
+  .no-bold tbody tr:last-child td { border-bottom: 1px solid var(--cinza-borda); }
+
+  /* DESTAQUES */
+  .destaque {
+    background: var(--amarelo-bg);
+    border-left: 4px solid var(--dourado);
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+  }
+  .destaque-azul {
+    background: #e8f0f8;
+    border-left: 4px solid var(--azul-claro);
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+  }
+  .destaque-verde {
+    background: #e8f5ee;
+    border-left: 4px solid var(--verde);
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+  }
+  .destaque-vermelho {
+    background: #fdeaea;
+    border-left: 4px solid var(--vermelho);
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+  }
+
+  /* INTERRELAÇÕES */
+  .interrelacao {
+    background: #f0f4f8;
+    border: 1px solid var(--cinza-borda);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-size: 13.5px;
+    color: #4a5568;
+    font-style: italic;
+  }
+  .interrelacao::before { content: "🔗 Interrelações: "; font-style: normal; font-weight: bold; color: var(--azul); }
+
+  /* ASSINATURAS */
+  .assinatura {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 32px;
+  }
+  .assinatura-campo {
+    border-top: 1px solid #999;
+    padding-top: 8px;
+    font-size: 13px;
+    color: #555;
+  }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  .badge-ok { background: #d4edda; color: var(--verde); }
+  .badge-aviso { background: #fff3cd; color: #856404; }
+  .badge-critico { background: #fdeaea; color: var(--vermelho); }
+
+  /* RODAPÉ */
+  footer {
+    background: var(--azul);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    margin-top: 60px;
+  }
+  footer strong { color: #fff; }
+
+  /* PRINT */
+  @media print {
+    .capa { page-break-after: always; }
+    .secao { page-break-inside: avoid; }
+    body { font-size: 12px; }
+    .container { padding: 20px; }
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 20px 16px; }
+    .capa h1 { font-size: 26px; }
+    .assinatura { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="capa">
+  <div class="logo">Seleme &amp; Planejadores Associados</div>
+  <h1>Plano Financeiro</h1>
+  <div class="clientes">Antônio Fernandes &amp; Clarice Pereira Fernandes</div>
+  <div class="linha-ouro"></div>
+  <div class="elaborado">
+    Elaborado por
+    <strong>Thiago Sobral Seleme, CFP®</strong>
+    Seleme &amp; Planejadores Associados
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ÍNDICE -->
+  <div class="indice" id="indice">
+    <h2>Índice</h2>
+    <ol>
+      <li><a href="#sec1">Apresentação</a></li>
+      <li><a href="#sec2">Carta de Compromisso</a></li>
+      <li><a href="#sec3">Resumo das Informações Pessoais</a></li>
+      <li><a href="#sec4">Sumário Executivo</a>
+        <ul class="sub">
+          <li><a href="#sec41">4.1 Objetivos e Metas</a></li>
+          <li><a href="#sec42">4.2 Preocupações e Posicionamentos</a></li>
+          <li><a href="#sec43a">4.3a Gestão Financeira</a></li>
+          <li><a href="#sec43b">4.3b Gestão de Ativos</a></li>
+          <li><a href="#sec43c">4.3c Gestão de Riscos (Seguros)</a></li>
+          <li><a href="#sec43d">4.3d Planejamento Tributário</a></li>
+          <li><a href="#sec43e">4.3e Planejamento de Aposentadoria</a></li>
+          <li><a href="#sec43f">4.3f Planejamento Sucessório</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec5">Conformidade</a></li>
+      <li><a href="#sec6">Premissas Utilizadas</a></li>
+      <li><a href="#sec7">Implementação</a></li>
+      <li><a href="#sec8">Monitoramento</a></li>
+      <li><a href="#sec9">Anexos</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. APRESENTAÇÃO -->
+  <div class="secao" id="sec1">
+    <div class="secao-titulo"><span class="num">1</span> Apresentação</div>
+    <p>Apresentamos a seguir o Plano Financeiro, de acordo com o contrato firmado no dia 15/03/2025.</p>
+    <p>As recomendações disponíveis nesse Plano levam em consideração, de forma integrada, todos os objetivos e metas que vocês nos apresentaram. Reforçamos que consideramos as soluções apresentadas como as melhores alternativas do ponto de vista financeiro e de riscos.</p>
+    <p>Em algumas situações recomendamos que objetivos sejam reconsiderados e apresentamos razões lógicas para tal recomendação. Reforçamos, porém, que tal decisão fica completamente nas suas mãos.</p>
+    <p>Ao final do Plano, deixamos os Anexos, que possuem leitura complementar. Nos Anexos detalhamos a situação financeira, projeções e cálculos relevantes para o Plano. A leitura, embora opcional, pode ajudar na elucidação das recomendações.</p>
+    <p>Torcemos para que a implementação deste Plano tenha contribuição positiva na vida financeira de vocês.</p>
+    <p>Na sequência, incluímos a carta de compromisso que firmamos no início do relacionamento.</p>
+  </div>
+
+  <!-- 2. CARTA DE COMPROMISSO -->
+  <div class="secao" id="sec2">
+    <div class="secao-titulo"><span class="num">2</span> Carta de Compromisso</div>
+    <div class="destaque-azul">
+      <strong>SELEME &amp; PLANEJADORES ASSOCIADOS</strong><br>
+      Telefone (41) 4000-3030 | E-mail: thiago.seleme@selemeassociados.com<br><br>
+      20 de março de 2025.<br><br>
+      Sr. Antônio e Sra. Clarice Fernandes<br>
+      Rua dos Alecrins, 1111. Campinas - SP.
+    </div>
+    <p>Prezados Sr. e Sra. Fernandes,</p>
+    <p>Foi um prazer participar da reunião com vocês no dia 15/03 e agradeço por nos darem a oportunidade de explicar-lhes sobre como podemos contribuir com o seu planejamento financeiro.</p>
+    <p>Os próximos passos deste planejamento financeiro são:</p>
+    <ol>
+      <li>Analisar as informações e dados coletados, de modo a entregar um planejamento estratégico e personalizado para apoiá-los no atingimento dos objetivos e metas propostos;</li>
+      <li>Aconselhar de forma específica e personalizada com recomendações para viabilização do plano;</li>
+      <li>Orientá-los nas tomadas de decisões;</li>
+      <li>Prestar-lhes suporte exclusivo nos processos necessários para execução do plano;</li>
+      <li>Efetuar revisões periódicas para garantir a execução e continuidade do plano.</li>
+    </ol>
+    <p>Para garantirmos a excelência do nosso atendimento, ressaltamos que todos os nossos colaboradores possuem registro na CVM para atuarem como consultores e analistas de investimentos. A empresa possui autorização para atuar na gestão dos recursos de clientes. Eu sou um profissional com certificação CFP®.</p>
+    <h3>Responsabilidades do Planejador</h3>
+    <ol>
+      <li>Analisar de forma ampla e eficiente a sua presente situação financeira;</li>
+      <li>Desenvolver estratégias que viabilizem a realização das suas metas e objetivos;</li>
+      <li>Apresentar aconselhamentos e recomendações para implementação das estratégias;</li>
+      <li>Buscar assegurar que seus objetivos e metas serão entregues.</li>
+    </ol>
+    <h3>Compromissos dos Clientes</h3>
+    <ol>
+      <li>Expor suas metas e objetivos de vida, visando traduzir da melhor maneira possível como vocês enxergam seu futuro;</li>
+      <li>Disponibilizar todas as informações financeiras relevantes para o plano financeiro;</li>
+      <li>Aprovar as implementações necessárias;</li>
+      <li>Informar a nossa equipe sempre que alguma mudança relevante aconteça, estando preparado para promover ajustes no plano inicialmente proposto.</li>
+    </ol>
+    <p>A empresa onde trabalho será remunerada pela prestação de serviços no desenvolvimento do seu planejamento financeiro e de serviços decorrentes da coordenação, supervisão e implantação das recomendações aprovadas, inclusive, daquelas que ficarem a nosso cargo. Atividades de monitoramento e acompanhamento também serão remuneradas.</p>
+    <p>Os meus ganhos advirão do meu salário, bônus por desempenho e de comissões por produtos de investimentos e de seguros, comercializados para implementação do plano. Essas comissões podem variar de 0,5% a 5% do valor total comercializado.</p>
+    <div class="destaque">É importante mencionar que o escopo de nossos serviços, suas informações e quaisquer aspectos de nosso relacionamento estarão protegidos por nosso Compromisso de Confidencialidade, pela Lei Geral de Proteção de Dados (LGPD) e que a disponibilização a terceiros de informações, dados e documentos decorrentes de nossos trabalhos, no todo ou em parte, só ocorrerá após a sua expressa concordância por escrito.</div>
+    <p>O tempo estimado para entrega do plano é de dois meses a partir do fornecimento pelo casal de todas as informações necessárias.</p>
+    <p>Atenciosamente,<br><strong>Thiago Sobral Seleme, CFP®</strong><br>Seleme &amp; Planejadores Associados</p>
+  </div>
+
+  <!-- 3. RESUMO PESSOAL -->
+  <div class="secao" id="sec3">
+    <div class="secao-titulo"><span class="num">3</span> Resumo das Informações Pessoais</div>
+
+    <h3>Dados do Cliente — Antônio</h3>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Campo</th><th>Informação</th></tr></thead>
+        <tbody>
+          <tr><td>Sobrenome</td><td>Fernandes</td></tr>
+          <tr><td>Nome</td><td>Antônio</td></tr>
+          <tr><td>Idade</td><td>64 anos (19 de novembro)</td></tr>
+          <tr><td>Nacionalidade</td><td>Brasileiro</td></tr>
+          <tr><td>Profissão</td><td>Engenheiro Químico</td></tr>
+          <tr><td>Estado de saúde</td><td>Sem problemas conhecidos</td></tr>
+          <tr><td>Fumante</td><td>Sim</td></tr>
+          <tr><td>Estado civil</td><td>Casado (em processo de divórcio)</td></tr>
+          <tr><td>Endereço</td><td>Rua dos Alecrins, 1111. Campinas - SP</td></tr>
+          <tr><td>Perfil de investidor</td><td>Moderado (API)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Dados do Cliente — Clarice</h3>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Campo</th><th>Informação</th></tr></thead>
+        <tbody>
+          <tr><td>Sobrenome</td><td>Pereira Fernandes</td></tr>
+          <tr><td>Nome</td><td>Clarice</td></tr>
+          <tr><td>Idade</td><td>60 anos (3 de setembro)</td></tr>
+          <tr><td>Nacionalidade</td><td>Brasileira</td></tr>
+          <tr><td>Profissão</td><td>Médica Oftalmologista</td></tr>
+          <tr><td>Estado de saúde</td><td>Sem problemas conhecidos</td></tr>
+          <tr><td>Fumante</td><td>Não</td></tr>
+          <tr><td>Estado civil</td><td>Casada (em processo de divórcio)</td></tr>
+          <tr><td>Endereço</td><td>Rua dos Alecrins, 1111. Campinas - SP</td></tr>
+          <tr><td>Perfil de investidor</td><td>Conservador</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Dependentes</h3>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Campo</th><th>Roberto</th><th>Lígia</th></tr></thead>
+        <tbody>
+          <tr><td>Sobrenome</td><td>Fernandes</td><td>Fernandes</td></tr>
+          <tr><td>Idade</td><td>26 anos</td><td>30 anos</td></tr>
+          <tr><td>Nacionalidade</td><td>Brasileira</td><td>Brasileira</td></tr>
+          <tr><td>Atividade</td><td>Emprego recente</td><td>Desempregada</td></tr>
+          <tr><td>Estado civil</td><td>Solteiro</td><td>Divorciada</td></tr>
+          <tr><td>Informações</td><td>Casará em 1 ano</td><td>Mãe, filha tem 3 anos</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Visão Geral</h3>
+    <p>Antônio Fernandes, 64 anos, engenheiro químico, trabalha há 30 anos em uma indústria química em Paulínia-SP. Fumante, sem problemas de saúde conhecidos. Pretende se aposentar imediatamente e atuar como consultor em tempo parcial. Perfil de investidor moderado (API).</p>
+    <p>Clarice Pereira Fernandes, 60 anos, médica oftalmologista, atua há 20 anos em clínica particular e no Hospital da Unicamp. Não fumante, sem problemas de saúde conhecidos. Pretende reduzir a carga horária para meio período. Perfil de investidor conservador.</p>
+    <p>O casal está casado há 32 anos em regime de comunhão parcial de bens e pretende se divorciar de forma consensual. Possuem dois filhos: Lígia (30 anos, divorciada, desempregada, mãe de uma menina de 3 anos com necessidades de saúde) e Roberto (26 anos, solteiro, emprego recente, com casamento previsto para o próximo ano).</p>
+    <p>Os pais de Antônio já são falecidos e não deixaram patrimônio. Os pais de Clarice são vivos (ambos com mais de 80 anos), residem em Lavras-MG e possuem patrimônio estimado em R$ 6.000.000,00 em imóveis, com intenção de doar aos 3 filhos com reserva de usufruto.</p>
+  </div>
+
+  <!-- 4. SUMÁRIO EXECUTIVO -->
+  <div class="secao" id="sec4">
+    <div class="secao-titulo"><span class="num">4</span> Sumário Executivo</div>
+
+    <!-- 4.1 -->
+    <h3 id="sec41">4.1 Objetivos e Metas</h3>
+    <h4>Objetivos e Metas do Casal</h4>
+    <ul>
+      <li>Separar-se de forma consensual;</li>
+      <li>Vender a casa e adquirir dois apartamentos (R$ 800.000,00 cada);</li>
+      <li>Comprar apartamento de R$ 500.000,00 para o filho Roberto;</li>
+      <li>Quitar o financiamento do apartamento de Lígia;</li>
+      <li>Patrocinar o casamento de Roberto (R$ 70.000,00);</li>
+      <li>Rebalancear carteiras de investimentos de acordo com perfis individuais;</li>
+      <li>Minimizar custos sucessórios através de seguro de vida.</li>
+    </ul>
+    <h4>Objetivos e Metas de Antônio</h4>
+    <ul>
+      <li>Aposentar-se imediatamente e prestar consultorias esporádicas;</li>
+      <li>Manter poder de compra de R$ 15.000,00/mês (R$ 180.000,00/ano);</li>
+      <li>Trocar de carro a cada 4 anos, comprando zero km de R$ 200.000,00;</li>
+      <li>Avaliar adequação da cobertura de seguro atual;</li>
+      <li>Orientação sobre testamento e doações para os filhos.</li>
+    </ul>
+    <h4>Objetivos e Metas de Clarice</h4>
+    <ul>
+      <li>Reduzir jornada para meio período na clínica particular (renda de R$ 8.000,00/mês);</li>
+      <li>Manter poder de compra de R$ 20.000,00/mês (R$ 240.000,00/ano);</li>
+      <li>Reserva mínima de R$ 100.000,00 para auxílio aos filhos;</li>
+      <li>Continuar ajudando Lígia: condomínio R$ 700,00/mês + saúde da neta R$ 1.500,00/mês;</li>
+      <li>Realizar viagens nacionais 2 vezes por ano (R$ 10.000,00/ano);</li>
+      <li>Orientação sobre sucessão dos pais e testamento;</li>
+      <li>Deixar o máximo possível de bens para os filhos.</li>
+    </ul>
+
+    <!-- 4.2 -->
+    <h3 id="sec42">4.2 Preocupações e Posicionamentos</h3>
+    <h4>a) Gestão Financeira</h4>
+    <p>Antônio e Clarice demonstram diferenças no tema de gestão financeira. Antônio gosta de investir no ramo imobiliário, preferindo o financiamento como método de aquisição. Aprendeu a poupar parte de seus ganhos e não abre mão de lazer.</p>
+    <p>Clarice não entende sobre finanças, porém controla de forma satisfatória suas despesas, pagando em dia. Possui insegurança sobre o gerenciamento de sua parte do patrimônio após o divórcio, tanto em relação às despesas quanto à gestão de investimentos.</p>
+    <h4>b) Reserva Financeira</h4>
+    <p>Clarice deseja manter uma reserva de ao menos R$ 100.000,00 para continuar ajudando os filhos. Antônio não pretende manter compromissos de trabalho, precisando de reservas robustas para garantir seu estilo de vida.</p>
+    <h4>c) Filhos</h4>
+    <p>Clarice demonstra interesse em manter a ajuda aos filhos. Antônio deseja garantir uma divisão igualitária dos imóveis quando vier a falecer. Roberto deve casar dentro de um ano e os pais arcarão com os custos orçados em R$ 70.000,00.</p>
+    <h4>d) Preocupações com Seguros e Riscos</h4>
+    <p>Antônio não sabe se o seguro de vida particular que possui é adequado. Por ser fumante, tem receio de desenvolver doenças relacionadas. Clarice não tem seguro e precisa de orientação. A preocupação de ambos é com a saúde pessoal e com a eventual sucessão para os filhos. Especial atenção à situação de Lígia (desempregada, dependente financeiramente) e da neta (3 anos, com necessidades de saúde).</p>
+
+    <!-- 4.3a -->
+    <h3 id="sec43a">4.3a Recomendações: Gestão Financeira</h3>
+    <div class="interrelacao">As recomendações de gestão financeira impactam diretamente a gestão de ativos (alocação dos recursos e realocação pós-divórcio), o planejamento tributário (base de cálculo do IR sobre as novas fontes de renda) e o planejamento de aposentadoria (sustentabilidade das reservas ao longo do tempo).</div>
+
+    <h4>1. Venda do Imóvel e Compra de Apartamentos</h4>
+    <p>A casa em condomínio fechado tem valor de venda estimado em R$ 3.000.000,00, com custo de manutenção de R$ 5.000,00/mês. A venda é essencial para viabilizar a separação patrimonial, adquirir os dois apartamentos pessoais e o de Roberto, quitar o financiamento de Lígia e gerar economia mensal na moradia.</p>
+    <p><strong>Economia mensal com moradia:</strong> A mudança da casa (R$ 5.000/mês) para 2 apartamentos (R$ 2.000/mês cada) gera redução total de R$ 1.000/mês (R$ 12.000/ano).</p>
+
+    <h4>2. Quitação do Financiamento de Lígia</h4>
+    <p>O financiamento possui 60 parcelas restantes de R$ 5.000,00/mês a 10% a.a. Cálculo do valor presente:</p>
+    <ul>
+      <li>Taxa mensal equivalente: (1,10)^(1/12) − 1 = 0,7974% a.m.</li>
+      <li>VP = 5.000 × [(1 − (1,007974)^−60) / 0,007974] = 5.000 × 47,54</li>
+      <li><strong>VP ≈ R$ 237.700,00</strong></li>
+    </ul>
+    <div class="destaque-verde">A quitação antecipada gera economia de R$ 62.300,00 em juros (R$ 300.000 em parcelas vs. R$ 237.700 à vista) e libera R$ 2.500,00/mês no fluxo de caixa de cada cônjuge. A taxa do financiamento (10% a.a.) é superior ao retorno dos investimentos em renda fixa (7% a.a.), tornando a quitação financeiramente vantajosa.</div>
+
+    <h4>3. Orçamento Individual Pós-Divórcio — Antônio</h4>
+    <p><strong>Receitas mensais de Antônio:</strong></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fonte</th><th>Bruto mensal</th><th>Bruto anual</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td>INSS</td><td>R$ 5.000,00</td><td>R$ 60.000,00</td><td>Inicia em 6 meses</td></tr>
+          <tr><td>Aluguel sala comercial</td><td>R$ 3.000,00</td><td>R$ 36.000,00</td><td>Bem particular</td></tr>
+          <tr><td>Resgate PGBL (tabela regressiva 10%)</td><td>R$ 1.699,35</td><td>R$ 20.392,16</td><td>R$ 520.000 em 25,5 anos</td></tr>
+          <tr><td><strong>TOTAL BRUTO</strong></td><td><strong>R$ 9.699,35</strong></td><td><strong>R$ 116.392,16</strong></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Despesas mensais de Antônio:</strong></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Categoria</th><th>Valor mensal</th><th>Valor anual</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td>Alimentação/cuidados pessoais</td><td>R$ 960,00</td><td>R$ 11.520,00</td><td>Metade do casal × redução 40%</td></tr>
+          <tr><td>Automóvel/Transporte</td><td>R$ 1.800,00</td><td>R$ 21.600,00</td><td>60% do total, −5% a.a.</td></tr>
+          <tr><td>Moradia (novo apto)</td><td>R$ 2.000,00</td><td>R$ 24.000,00</td><td>Condomínio, IPTU, consumo, limpeza</td></tr>
+          <tr><td>Lazer</td><td>R$ 1.275,00</td><td>R$ 15.300,00</td><td>Restaurantes −60%</td></tr>
+          <tr><td>Comunicação</td><td>R$ 225,00</td><td>R$ 2.700,00</td><td>Metade do valor conjunto</td></tr>
+          <tr><td>Saúde (plano empresarial)</td><td>R$ 400,00</td><td>R$ 4.800,00</td><td>Mantém plano corporativo</td></tr>
+          <tr><td>Seguro de vida particular</td><td>R$ 300,00</td><td>R$ 3.600,00</td><td>Apólice YYZ Seguros (a ser ajustada)</td></tr>
+          <tr><td>Subtotal sem impostos</td><td>R$ 6.960,00</td><td>R$ 83.520,00</td><td>—</td></tr>
+          <tr><td>IR retido INSS</td><td>R$ 479,00</td><td>R$ 5.748,00</td><td>R$ 5.000 × 27,5% − R$ 896</td></tr>
+          <tr><td>IR carnê-leão aluguel</td><td>R$ 69,00</td><td>R$ 828,00</td><td>R$ 3.000 × 15% − R$ 381,44</td></tr>
+          <tr><td>IR PGBL (10% regressiva)</td><td>R$ 169,94</td><td>R$ 2.039,22</td><td>Lei 14.803/24</td></tr>
+          <tr><td><strong>TOTAL COM IMPOSTOS</strong></td><td><strong>R$ 7.677,94</strong></td><td><strong>R$ 92.135,22</strong></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="destaque-verde"><strong>Saldo mensal de Antônio:</strong> R$ 9.699,35 − R$ 7.677,94 = <strong>R$ 2.021,41</strong> | Saldo anual: R$ 24.256,94<br><br>O custo de vida real projetado (R$ 7.677,94/mês) é significativamente inferior aos R$ 15.000,00/mês estimados, indicando margem de segurança superior ao esperado.</div>
+
+    <h4>4. Orçamento Individual Pós-Divórcio — Clarice</h4>
+    <p><strong>Receitas mensais de Clarice:</strong></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fonte</th><th>Bruto mensal</th><th>Bruto anual</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td>INSS</td><td>R$ 6.000,00</td><td>R$ 72.000,00</td><td>Aposentadoria por tempo de serviço</td></tr>
+          <tr><td>Clínica particular (meio período)</td><td>R$ 8.000,00</td><td>R$ 96.000,00</td><td>Autônoma, carnê-leão</td></tr>
+          <tr><td><strong>TOTAL BRUTO</strong></td><td><strong>R$ 14.000,00</strong></td><td><strong>R$ 168.000,00</strong></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Despesas mensais de Clarice:</strong></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Categoria</th><th>Valor mensal</th><th>Valor anual</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td>Alimentação/cuidados pessoais</td><td>R$ 800,00</td><td>R$ 9.600,00</td><td>Metade do casal × redução 50%</td></tr>
+          <tr><td>Automóvel/Transporte</td><td>R$ 1.200,00</td><td>R$ 14.400,00</td><td>40% do total, −5% a.a.</td></tr>
+          <tr><td>Moradia (novo apto)</td><td>R$ 2.000,00</td><td>R$ 24.000,00</td><td>Condomínio, IPTU, consumo, limpeza</td></tr>
+          <tr><td>Lazer</td><td>R$ 1.275,00</td><td>R$ 15.300,00</td><td>Restaurantes −60%</td></tr>
+          <tr><td>Viagens nacionais</td><td>R$ 833,33</td><td>R$ 10.000,00</td><td>2 viagens/ano</td></tr>
+          <tr><td>Comunicação</td><td>R$ 225,00</td><td>R$ 2.700,00</td><td>Metade do valor conjunto</td></tr>
+          <tr><td>Saúde (plano particular)</td><td>R$ 600,00</td><td>R$ 7.200,00</td><td>Novo plano após divórcio</td></tr>
+          <tr><td>Saúde da neta</td><td>R$ 1.500,00</td><td>R$ 18.000,00</td><td>Consultas e tratamentos particulares</td></tr>
+          <tr><td>Condomínio Lígia</td><td>R$ 700,00</td><td>R$ 8.400,00</td><td>Ajuda à filha</td></tr>
+          <tr><td>Seguro de vida (a contratar)</td><td>R$ 350,00</td><td>R$ 4.200,00</td><td>Estimativa — ver Gestão de Riscos</td></tr>
+          <tr><td>Subtotal sem impostos</td><td>R$ 9.483,33</td><td>R$ 113.800,00</td><td>—</td></tr>
+          <tr><td>IR retido INSS</td><td>R$ 754,00</td><td>R$ 9.048,00</td><td>R$ 6.000 × 27,5% − R$ 896</td></tr>
+          <tr><td>IR carnê-leão clínica</td><td>R$ 1.304,00</td><td>R$ 15.648,00</td><td>R$ 8.000 × 27,5% − R$ 896</td></tr>
+          <tr><td><strong>TOTAL COM IMPOSTOS</strong></td><td><strong>R$ 11.541,33</strong></td><td><strong>R$ 138.496,00</strong></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="destaque-verde"><strong>Saldo mensal de Clarice:</strong> R$ 14.000,00 − R$ 11.541,33 = <strong>R$ 2.458,67</strong> | Saldo anual: R$ 29.504,00<br><br>O custo de vida real projetado (R$ 11.541,33/mês) é inferior aos R$ 20.000,00/mês estimados. Enquanto mantiver atividade na clínica, a renda cobre as despesas com folga.</div>
+
+    <h4>5. Índice de Poupança</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Cliente</th><th>Saldo anual disponível</th><th>Receita bruta anual</th><th>Índice de poupança</th></tr></thead>
+        <tbody>
+          <tr><td>Antônio</td><td>R$ 24.256,94</td><td>R$ 116.392,16</td><td><strong>20,84%</strong></td></tr>
+          <tr><td>Clarice</td><td>R$ 29.504,00</td><td>R$ 168.000,00</td><td><strong>17,56%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Ambos apresentam índice de poupança saudável (acima de 15%), indicando capacidade de construir reservas adicionais ao longo do tempo.</p>
+
+    <h4>6. Reserva de Emergência</h4>
+    <p>Recomendamos que ambos mantenham reserva equivalente a <strong>6 meses de despesas totais</strong> em aplicação de alta liquidez:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Cliente</th><th>Despesa mensal total</th><th>Reserva recomendada (6 meses)</th><th>Produto sugerido</th></tr></thead>
+        <tbody>
+          <tr><td>Antônio</td><td>R$ 7.677,94</td><td><strong>R$ 46.067,64</strong></td><td>CDB liquidez diária 100% CDI</td></tr>
+          <tr><td>Clarice</td><td>R$ 11.541,33</td><td><strong>R$ 69.247,98</strong></td><td>CDB liquidez diária 100% CDI</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="destaque">Para Clarice, recomendamos que a reserva de R$ 100.000,00 para auxílio aos filhos seja <strong>adicional</strong> à reserva de emergência, totalizando R$ 169.247,98 em aplicações de liquidez imediata.</div>
+
+    <h4>7. Casamento de Roberto</h4>
+    <p>O casamento está previsto em 1 ano, com orçamento de R$ 70.000,00. Cada cônjuge separa R$ 35.000,00 em poupança ou CDB de liquidez diária.</p>
+    <p>Rendimento estimado (CDB 100% CDI ≈ 7% a.a.): R$ 35.000 × 7% × 0,80 = R$ 1.960 líquido por cônjuge. Total acumulado: <strong>~R$ 36.960 por cônjuge</strong>.</p>
+
+    <h4>8. Planejamento para Troca de Carro — Antônio</h4>
+    <p>Antônio deseja trocar de carro a cada 4 anos (zero km de R$ 200.000). Com valor residual de R$ 90.000 (depreciação 40%), o desembolso adicional seria R$ 110.000.</p>
+    <p><strong>Opção recomendada: Consórcio automotivo</strong></p>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Item</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Carta de crédito</td><td>R$ 110.000,00</td></tr>
+          <tr><td>Taxa de administração</td><td>0,22% a.m.</td></tr>
+          <tr><td>Fundo de reserva</td><td>3%</td></tr>
+          <tr><td>Prazo</td><td>50 meses</td></tr>
+          <tr><td>Parcela estimada</td><td>R$ 2.508,00/mês</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="destaque-vermelho"><strong>Impacto no fluxo de caixa:</strong> Com consórcio, saldo mensal de Antônio passaria de R$ 2.021,41 para <strong>−R$ 486,59</strong>. Recomendamos avaliar com atenção se deseja assumir esse compromisso imediatamente ou aguardar a estabilização financeira pós-divórcio.<br><br><strong>Alternativa:</strong> Poupar mensalmente R$ 2.021 e acumular ~R$ 97.000 em 4 anos, reduzindo significativamente o desembolso na troca.</div>
+
+    <!-- 4.3b -->
+    <h3 id="sec43b">4.3b Recomendações: Gestão de Ativos</h3>
+    <div class="interrelacao">As recomendações de gestão de ativos impactam diretamente o planejamento tributário (impostos sobre resgates e ganhos de capital), a gestão financeira (fluxo de caixa disponível) e o planejamento de aposentadoria (sustentabilidade do patrimônio ao longo do tempo).</div>
+
+    <h4>1. Planejamento Completo de Imóveis</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Venda da casa</td><td>R$ 3.000.000,00</td></tr>
+          <tr><td>(−) Corretagem (6%)</td><td>R$ 180.000,00</td></tr>
+          <tr><td>Líquido da venda</td><td>R$ 2.820.000,00</td></tr>
+          <tr><td>(−) 2 Apartamentos (Antônio + Clarice)</td><td>R$ 1.600.000,00</td></tr>
+          <tr><td>(−) Apartamento Roberto</td><td>R$ 500.000,00</td></tr>
+          <tr><td>(−) Quitação financiamento Lígia (VP)</td><td>R$ 237.700,00</td></tr>
+          <tr><td>(−) ITCMD doação Lígia (4% × R$ 450.000)</td><td>R$ 18.000,00</td></tr>
+          <tr><td>(−) ITCMD doação Roberto (4% × R$ 500.000)</td><td>R$ 20.000,00</td></tr>
+          <tr><td>Saldo bruto antes de IR</td><td>R$ 444.300,00</td></tr>
+          <tr><td>(−) IR sobre ganho de capital (cenário otimizado)</td><td>R$ 63.900,00</td></tr>
+          <tr><td><strong>Saldo líquido remanescente</strong></td><td><strong>R$ 380.400,00</strong></td></tr>
+          <tr><td>Saldo para cada cônjuge (÷2)</td><td><strong>R$ 190.200,00</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>2. Divisão de Bens do Casal Após Divórcio</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Categoria</th><th>Bem</th><th>Valor</th><th>Antônio</th><th>Clarice</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Comuns</strong></td><td>Investimentos financeiros</td><td>R$ 840.000</td><td>R$ 420.000</td><td>R$ 420.000</td></tr>
+          <tr><td></td><td>Saldo líquido da venda</td><td>R$ 380.400</td><td>R$ 190.200</td><td>R$ 190.200</td></tr>
+          <tr><td></td><td>Veículo Antônio (4×4)</td><td>R$ 150.000</td><td>R$ 150.000</td><td>—</td></tr>
+          <tr><td></td><td>Veículo Clarice (SUV)</td><td>R$ 100.000</td><td>—</td><td>R$ 100.000</td></tr>
+          <tr><td></td><td>Compensação veículos*</td><td>—</td><td>−R$ 25.000</td><td>+R$ 25.000</td></tr>
+          <tr><td><strong>Particular</strong></td><td>Sala comercial (pré-casamento)</td><td>R$ 400.000</td><td>R$ 400.000</td><td>—</td></tr>
+          <tr><td><strong>Em análise</strong></td><td>PGBL empresarial</td><td>R$ 520.000</td><td colspan="2">Ver nota</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="destaque">* A diferença de R$ 50.000 nos veículos é compensada com R$ 25.000 em transferência financeira.<br><br><strong>Nota sobre o PGBL:</strong> O saldo de R$ 520.000,00 foi acumulado durante o casamento. Há entendimento jurisprudencial de que previdência privada acumulada na constância do casamento pode integrar a partilha. <strong>Recomendamos fortemente consulta a advogado especialista.</strong></div>
+
+    <h4>3. Análise da Sala Comercial de Antônio</h4>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Opção</th><th>Renda líquida anual</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A — Manter alugada</strong></td><td><strong>~R$ 35.172,00</strong></td><td><span class="badge badge-ok">RECOMENDADA</span></td></tr>
+          <tr><td>B — Vender e investir</td><td>~R$ 23.680,00</td><td><span class="badge badge-aviso">Inferior</span></td></tr>
+          <tr><td>C — Usar como escritório</td><td>Custo de oportunidade: −R$ 54.000/ano</td><td><span class="badge badge-critico">Não recomendado</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>O yield de 9% a.a. (aluguel ÷ valor do imóvel) é superior à rentabilidade líquida de investimentos financeiros (~6,4% a.a.). Para consultoria esporádica, Antônio pode utilizar coworking ou atender remotamente com custo muito inferior a R$ 4.500/mês.</p>
+
+    <h4>4. Carteira de Investimentos de Antônio (Perfil Moderado)</h4>
+    <p>Patrimônio financeiro disponível: <strong>R$ 585.200,00</strong> (investimentos R$ 420.000 + saldo venda R$ 190.200 − compensação R$ 25.000).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Classe de ativo</th><th>Alocação</th><th>Valor (R$)</th><th>Produto sugerido</th><th>Justificativa</th></tr></thead>
+        <tbody>
+          <tr><td>CDB Liquidez diária</td><td>8%</td><td>R$ 46.068</td><td>CDB 100% CDI</td><td>Reserva de emergência. FGC.</td></tr>
+          <tr><td>Poupança (casamento)</td><td>6%</td><td>R$ 35.000</td><td>Poupança</td><td>Evento em 1 ano</td></tr>
+          <tr><td>Tesouro IPCA+</td><td>35%</td><td>R$ 205.860</td><td>NTN-B Principal</td><td>Proteção inflacionária</td></tr>
+          <tr><td>Fundos Multimercado</td><td>30%</td><td>R$ 176.407</td><td>Fundos macro e long-short</td><td>Diversificação com risco moderado</td></tr>
+          <tr><td>Fundos de Ações / ETFs</td><td>20%</td><td>R$ 117.604</td><td>BOVA11, IVVB11</td><td>Crescimento de longo prazo</td></tr>
+          <tr><td>RF Crédito Privado</td><td>1%</td><td>R$ 4.261</td><td>Debêntures incentivadas</td><td>Diversificação com isenção IR</td></tr>
+          <tr><td><strong>TOTAL</strong></td><td><strong>100%</strong></td><td><strong>R$ 585.200</strong></td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>5. Carteira de Investimentos de Clarice (Perfil Conservador)</h4>
+    <p>Patrimônio financeiro disponível: <strong>R$ 635.200,00</strong> (investimentos R$ 420.000 + saldo venda R$ 190.200 + compensação R$ 25.000).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Classe de ativo</th><th>Alocação</th><th>Valor (R$)</th><th>Produto sugerido</th><th>Justificativa</th></tr></thead>
+        <tbody>
+          <tr><td>CDB Liquidez diária (reserva + filhos)</td><td>27%</td><td>R$ 169.248</td><td>CDB 100% CDI</td><td>Emergência + R$ 100k filhos. FGC.</td></tr>
+          <tr><td>Poupança (casamento)</td><td>6%</td><td>R$ 35.000</td><td>Poupança</td><td>Evento em 1 ano</td></tr>
+          <tr><td>Tesouro IPCA+</td><td>40%</td><td>R$ 254.080</td><td>NTN-B Principal</td><td>Segurança, previsibilidade</td></tr>
+          <tr><td>Tesouro Selic</td><td>15%</td><td>R$ 95.280</td><td>LFT</td><td>Complemento seguro com liquidez</td></tr>
+          <tr><td>Fundos de Renda Fixa</td><td>12%</td><td>R$ 81.592</td><td>Fundos RF crédito privado</td><td>Diversificação conservadora</td></tr>
+          <tr><td><strong>TOTAL</strong></td><td><strong>100%</strong></td><td><strong>R$ 635.200</strong></td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>6. Balanço Patrimonial Individual Pós-Divórcio</h4>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div>
+        <p><strong>Antônio Fernandes</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ativo</th><th>Valor</th></tr></thead>
+            <tbody>
+              <tr><td>Apartamento pessoal</td><td>R$ 800.000</td></tr>
+              <tr><td>Sala comercial</td><td>R$ 400.000</td></tr>
+              <tr><td>Investimentos financeiros</td><td>R$ 585.200</td></tr>
+              <tr><td>PGBL</td><td>R$ 520.000</td></tr>
+              <tr><td>Veículo 4×4</td><td>R$ 150.000</td></tr>
+              <tr><td><strong>TOTAL</strong></td><td><strong>R$ 2.455.200</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <p><strong>Clarice Pereira Fernandes</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ativo</th><th>Valor</th></tr></thead>
+            <tbody>
+              <tr><td>Apartamento pessoal</td><td>R$ 800.000</td></tr>
+              <tr><td>Investimentos financeiros</td><td>R$ 635.200</td></tr>
+              <tr><td>Veículo SUV</td><td>R$ 100.000</td></tr>
+              <tr><td><strong>TOTAL</strong></td><td><strong>R$ 1.535.200</strong></td></tr>
+              <tr><td>Herança futura estimada (pais)*</td><td>+R$ 2.000.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#666">*Patrimônio dos pais R$ 6.000.000 ÷ 3 filhos = R$ 2.000.000. Sujeito a ITCMD de 5% (MG).</p>
+
+    <!-- 4.3c -->
+    <h3 id="sec43c">4.3c Recomendações: Gestão de Riscos (Seguros)</h3>
+    <div class="interrelacao">As recomendações de gestão de riscos impactam diretamente o planejamento sucessório (transmissão eficiente do patrimônio), a gestão financeira (custos mensais com prêmios) e o planejamento de aposentadoria (proteção do patrimônio acumulado).</div>
+
+    <h4>1. Situação Atual dos Seguros</h4>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th></th><th>Antônio Corporativo</th><th>Antônio Particular</th><th>Clarice Corporativo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Seguradora</strong></td><td>CWB Seguros</td><td>YYZ Seguros</td><td>SAO Seguros</td></tr>
+          <tr><td>Morte</td><td>R$ 200.000</td><td>R$ 300.000</td><td>R$ 100.000</td></tr>
+          <tr><td>Morte Acidental</td><td>R$ 200.000</td><td>R$ 300.000</td><td>R$ 100.000</td></tr>
+          <tr><td>Invalidez Permanente</td><td>R$ 200.000</td><td>R$ 300.000</td><td>R$ 100.000</td></tr>
+          <tr><td>Doenças Graves</td><td>—</td><td>R$ 50.000</td><td>R$ 25.000</td></tr>
+          <tr><td>Prêmio mensal</td><td>R$ 160</td><td>R$ 300</td><td>R$ 100</td></tr>
+          <tr><td>Beneficiário</td><td>Herdeiros legais</td><td>Filhos</td><td>Herdeiros legais</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>2. Perda dos Seguros Corporativos</h4>
+    <div class="destaque-vermelho">Com a aposentadoria, ambos perderão os seguros de vida em grupo. <strong>Clarice ficará completamente desprotegida</strong>. Antônio manterá apenas a apólice particular YYZ com R$ 300.000.</div>
+
+    <h4>3. Situação de Lígia e da Neta — Ponto Crítico</h4>
+    <ul>
+      <li>Lígia: 30 anos, divorciada, desempregada;</li>
+      <li>Mãe de menina de 3 anos com necessidades de saúde;</li>
+      <li>Dependente financeiramente de Clarice: condomínio (R$ 700) + saúde da neta (R$ 1.500) = <strong>R$ 2.200/mês</strong>;</li>
+      <li>A neta tem 3 anos → pelo menos <strong>15 anos de dependência</strong> até a maioridade.</li>
+    </ul>
+
+    <h4>4. Resumo — Seguro de Antônio</h4>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Cobertura</th><th>Atual</th><th>Recomendado</th><th>Ação</th></tr></thead>
+        <tbody>
+          <tr><td>Morte</td><td>R$ 300.000</td><td>R$ 300.000</td><td><span class="badge badge-ok">✅ Manter</span></td></tr>
+          <tr><td>Morte acidental</td><td>R$ 300.000</td><td>R$ 300.000</td><td><span class="badge badge-ok">✅ Manter</span></td></tr>
+          <tr><td>Invalidez permanente</td><td>R$ 300.000</td><td>R$ 500.000</td><td><span class="badge badge-aviso">⚠️ Ampliar</span></td></tr>
+          <tr><td>Doenças graves</td><td>R$ 50.000</td><td>R$ 50.000–100.000</td><td><span class="badge badge-aviso">⚠️ Avaliar</span></td></tr>
+          <tr><td>Prêmio estimado</td><td>R$ 300/mês</td><td>R$ 400–500/mês</td><td>Solicitar cotação</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>5. Resumo — Seguro de Clarice (a contratar)</h4>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Cobertura</th><th>Valor recomendado</th></tr></thead>
+        <tbody>
+          <tr><td>Morte</td><td>R$ 950.000</td></tr>
+          <tr><td>Morte acidental</td><td>R$ 950.000</td></tr>
+          <tr><td>Invalidez permanente</td><td>R$ 1.000.000</td></tr>
+          <tr><td>Doenças graves</td><td>R$ 50.000</td></tr>
+          <tr><td>Prêmio estimado</td><td>R$ 300–400/mês</td></tr>
+          <tr><td>Beneficiários</td><td>Lígia, Roberto e neta</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="destaque">Recomendamos solicitar pelo menos 3 cotações e entregar para avaliação da melhor opção custo-benefício.</div>
+
+    <h4>6. Seguros Adicionais</h4>
+    <ul>
+      <li><strong>Seguro residencial</strong> para todos os imóveis da família (~R$ 50/mês por imóvel);</li>
+      <li><strong>Seguro de Responsabilidade Civil Profissional (RC Médico)</strong> para Clarice (~R$ 100–200/mês);</li>
+      <li><strong>Plano de saúde:</strong> Antônio mantém plano corporativo (R$ 400/mês). Clarice deve contratar plano individual imediatamente (R$ 600/mês) para evitar carências. Avaliar inclusão da neta como dependente.</li>
+    </ul>
+
+    <!-- 4.3d -->
+    <h3 id="sec43d">4.3d Recomendações: Planejamento Tributário</h3>
+    <div class="interrelacao">O planejamento tributário impacta diretamente a gestão de ativos (escolha de produtos e timing de resgates), o planejamento de aposentadoria (renda líquida após impostos) e a gestão financeira (fluxo de caixa após tributos).</div>
+
+    <h4>1. Ganho de Capital na Venda da Casa</h4>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Cenário</th><th>Total residencial</th><th>Proporção</th><th>IR devido</th><th>Economia</th></tr></thead>
+        <tbody>
+          <tr><td>Básico (só 2 aptos)</td><td>R$ 1.600.000</td><td>53,33%</td><td>R$ 99.407</td><td>—</td></tr>
+          <tr><td><strong>Otimizado (+ Roberto)</strong></td><td><strong>R$ 2.100.000</strong></td><td><strong>70,00%</strong></td><td><strong>R$ 63.900</strong></td><td><strong>R$ 35.507</strong></td></tr>
+          <tr><td>Otimizado ampliado (+ Lígia)</td><td>R$ 2.337.700</td><td>77,92%</td><td>R$ 47.030</td><td>R$ 52.377</td></tr>
+          <tr><td>Sem isenção (referência)</td><td>—</td><td>0%</td><td>R$ 213.000</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="destaque-verde"><strong>Estratégia recomendada:</strong> Adotar o cenário otimizado. O casal compra o apartamento de Roberto em nome próprio (dentro de 180 dias da venda), aproveitando a isenção proporcional. Em seguida, doa ao Roberto (ITCMD 4% = R$ 20.000). Esta simples reorganização da sequência gera economia de <strong>R$ 35.507 a R$ 52.377</strong> em IR.</div>
+
+    <h4>2. IR sobre INSS</h4>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Cliente</th><th>INSS bruto</th><th>Alíquota</th><th>IR retido</th></tr></thead>
+        <tbody>
+          <tr><td>Antônio</td><td>R$ 5.000/mês</td><td>27,5% − R$ 896</td><td><strong>R$ 479/mês</strong></td></tr>
+          <tr><td>Clarice</td><td>R$ 6.000/mês</td><td>27,5% − R$ 896</td><td><strong>R$ 754/mês</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>3. IR Carnê-leão — Clarice (Clínica)</h4>
+    <p>Renda autônoma de R$ 8.000/mês: R$ 8.000 × 27,5% − R$ 896 = <strong>R$ 1.304/mês</strong> (R$ 15.648/ano).</p>
+    <div class="destaque">Clarice poderá deduzir despesas necessárias ao exercício da profissão (aluguel de consultório, materiais, etc.) da base de cálculo do carnê-leão, reduzindo o imposto devido.</div>
+
+    <h4>4. IR sobre Aluguel da Sala — Antônio</h4>
+    <p>R$ 3.000/mês × 15% − R$ 381,44 = <strong>R$ 68,56/mês</strong>. Carga tributária efetiva de apenas 2,3% sobre o bruto.</p>
+
+    <h4>5. PGBL de Antônio — Tabela Regressiva (Lei 14.803/24)</h4>
+    <p>Como Antônio contribuiu por mais de 10 anos, garante a alíquota mínima de <strong>10%</strong> na tabela regressiva.</p>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Item</th><th>Cálculo</th></tr></thead>
+        <tbody>
+          <tr><td>Saldo PGBL</td><td>R$ 520.000,00</td></tr>
+          <tr><td>Horizonte de resgate</td><td>25,5 anos (306 meses)</td></tr>
+          <tr><td>Resgate mensal bruto</td><td>R$ 1.699,35</td></tr>
+          <tr><td>IR (10% regressiva)</td><td>R$ 169,94</td></tr>
+          <tr><td><strong>Resgate mensal líquido</strong></td><td><strong>R$ 1.529,41</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>6. ITCMD nas Doações</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Doação</th><th>Base de cálculo</th><th>ITCMD (SP 4%)</th></tr></thead>
+        <tbody>
+          <tr><td>Apartamento Lígia</td><td>R$ 450.000</td><td>R$ 18.000</td></tr>
+          <tr><td>Apartamento Roberto</td><td>R$ 500.000</td><td>R$ 20.000</td></tr>
+          <tr><td><strong>Total ITCMD</strong></td><td>—</td><td><strong>R$ 38.000</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Estas doações configuram <strong>adiantamento de legítima</strong> e devem ser trazidas à colação na eventual sucessão.</p>
+
+    <h4>7. Tabela de Referência IRPF 2025</h4>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Base de cálculo mensal (R$)</th><th>Alíquota</th><th>Parcela a deduzir (R$)</th></tr></thead>
+        <tbody>
+          <tr><td>Até 2.259,20</td><td>Isento</td><td>—</td></tr>
+          <tr><td>2.259,21 a 2.826,65</td><td>7,5%</td><td>169,44</td></tr>
+          <tr><td>2.826,66 a 3.751,05</td><td>15,0%</td><td>381,44</td></tr>
+          <tr><td>3.751,06 a 4.664,68</td><td>22,5%</td><td>662,77</td></tr>
+          <tr><td>Acima de 4.664,68</td><td>27,5%</td><td>896,00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:#666">Fonte: Receita Federal do Brasil.</p>
+
+    <!-- 4.3e -->
+    <h3 id="sec43e">4.3e Recomendações: Planejamento de Aposentadoria</h3>
+    <div class="interrelacao">O planejamento de aposentadoria impacta diretamente o planejamento tributário (tributação dos resgates), a gestão de ativos (estratégia de descumulação) e a gestão financeira (sustentabilidade do fluxo de caixa ao longo de décadas).</div>
+
+    <h4>1–3. Análise de Aposentadoria — Antônio</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fonte</th><th>Valor presente</th></tr></thead>
+        <tbody>
+          <tr><td>VP do INSS (R$ 60.000/ano × 26 anos a 3,85%)</td><td>R$ 974.640</td></tr>
+          <tr><td>VP do aluguel sala (R$ 36.000/ano × 26 anos)</td><td>R$ 584.784</td></tr>
+          <tr><td>PGBL líquido de IR 10%</td><td>R$ 468.000</td></tr>
+          <tr><td>Investimentos pós-divórcio</td><td>R$ 585.200</td></tr>
+          <tr><td><strong>TOTAL RESERVA FUTURA</strong></td><td><strong>R$ 2.612.624</strong></td></tr>
+          <tr><td>Reserva necessária (R$ 15.000/mês)</td><td>R$ 2.923.920</td></tr>
+          <tr><td>Déficit (cenário desejado)</td><td>R$ 311.296</td></tr>
+          <tr><td>Reserva necessária (custo real R$ 7.678/mês)</td><td>R$ 1.497.000</td></tr>
+          <tr><td><strong>SUPERÁVIT (custo real)</strong></td><td><strong>R$ 1.115.624</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="destaque-verde">Antônio possui recursos suficientes para cobrir seu custo de vida real com ampla margem. O déficit de R$ 311.296 só existe se gastar R$ 15.000/mês, valor acima das despesas projetadas.</div>
+
+    <h4>4–7. Análise de Aposentadoria — Clarice</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fonte</th><th>Valor presente</th></tr></thead>
+        <tbody>
+          <tr><td>VP do INSS (R$ 72.000/ano × 30 anos)</td><td>R$ 1.267.776</td></tr>
+          <tr><td>VP da renda clínica (R$ 96.000/ano × 10 anos)*</td><td>R$ 784.224</td></tr>
+          <tr><td>Investimentos pós-divórcio</td><td>R$ 635.200</td></tr>
+          <tr><td><strong>TOTAL (sem herança)</strong></td><td><strong>R$ 2.687.200</strong></td></tr>
+          <tr><td>Reserva necessária (R$ 20.000/mês)</td><td>R$ 4.225.920</td></tr>
+          <tr><td>Déficit (sem herança)</td><td>R$ 1.538.720</td></tr>
+          <tr><td>Herança estimada (líquida)</td><td>+R$ 1.920.000</td></tr>
+          <tr><td><strong>SUPERÁVIT (com herança)</strong></td><td><strong>R$ 381.280</strong></td></tr>
+          <tr><td>Reserva necessária (custo real R$ 11.541/mês)</td><td>R$ 2.438.543</td></tr>
+          <tr><td><strong>SUPERÁVIT (custo real, sem herança)</strong></td><td><strong>R$ 248.657</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:#666">*Assumindo que Clarice trabalhe até os 70 anos em meio período.</p>
+    <div class="destaque-verde">Clarice consegue se aposentar com o custo de vida real projetado sem depender da herança dos pais. A herança de ~R$ 1.920.000 seria um bônus significativo que ampliaria sua segurança financeira.</div>
+
+    <h4>8. Projeção da Evolução Patrimonial</h4>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div>
+        <p><strong>Antônio (custo real R$ 7.678/mês)</strong></p>
+        <div class="table-wrap">
+          <table class="no-bold">
+            <thead><tr><th>Período</th><th>Patrimônio financeiro</th></tr></thead>
+            <tbody>
+              <tr><td>Hoje</td><td>R$ 1.105.200</td></tr>
+              <tr><td>Ano 5</td><td>R$ 1.210.000</td></tr>
+              <tr><td>Ano 10</td><td>R$ 1.150.000</td></tr>
+              <tr><td>Ano 15</td><td>R$ 900.000</td></tr>
+              <tr><td>Ano 20</td><td>R$ 550.000</td></tr>
+              <tr><td>Ano 26 (90 anos)</td><td>~R$ 100.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <p><strong>Clarice (custo real, sem herança)</strong></p>
+        <div class="table-wrap">
+          <table class="no-bold">
+            <thead><tr><th>Período</th><th>Patrimônio financeiro</th></tr></thead>
+            <tbody>
+              <tr><td>Hoje</td><td>R$ 635.200</td></tr>
+              <tr><td>Ano 5</td><td>R$ 730.000</td></tr>
+              <tr><td>Ano 10</td><td>R$ 750.000</td></tr>
+              <tr><td>Ano 15</td><td>R$ 580.000</td></tr>
+              <tr><td>Ano 20</td><td>R$ 380.000</td></tr>
+              <tr><td>Ano 30 (90 anos)</td><td>~R$ 100.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.3f -->
+    <h3 id="sec43f">4.3f Recomendações: Planejamento Sucessório</h3>
+    <div class="interrelacao">O planejamento sucessório está diretamente ligado à gestão de riscos (seguros como instrumento de proteção patrimonial), ao planejamento tributário (ITCMD, ganho de capital) e à gestão de ativos (estruturação eficiente para transmissão).</div>
+
+    <h4>1. Sucessão de Clarice — Pais Vivos</h4>
+    <p>De acordo com o <strong>Código Civil (art. 1.829)</strong>, como Clarice possui descendentes (Lígia e Roberto), eles são os herdeiros necessários de primeira ordem. Os pais de Clarice <strong>não herdam dela</strong>. Seus bens serão destinados integralmente aos filhos.</p>
+
+    <h4>2. Doação do Apartamento para Lígia</h4>
+    <ul>
+      <li>Valor: R$ 450.000 | ITCMD (SP 4%): R$ 18.000;</li>
+      <li>Incluir cláusulas de <strong>inalienabilidade, impenhorabilidade e incomunicabilidade</strong>;</li>
+      <li>Considerar doar apenas a <strong>nua-propriedade com reserva de usufruto vitalício</strong> de Clarice;</li>
+      <li>Registrar em cartório e informar na declaração de IR.</li>
+    </ul>
+
+    <h4>3. Testamento</h4>
+    <p>Nenhum dos dois possui testamento. <strong>Recomendamos fortemente</strong> a elaboração para ambos:</p>
+    <ul>
+      <li><strong>Legítima (50%):</strong> Reservada obrigatoriamente a Lígia e Roberto em partes iguais;</li>
+      <li><strong>Parte disponível (50%):</strong> Pode ser destinada livremente (incluindo para a neta);</li>
+      <li>Prever substituições em caso de pré-morte de herdeiros.</li>
+    </ul>
+
+    <h4>4. VGBL como Instrumento de Transmissão para a Neta</h4>
+    <p>Clarice pode contratar um plano VGBL designando a neta como beneficiária. O VGBL não entra no inventário e a transmissão é desburocratizada, permitindo acesso rápido aos recursos. Recomendamos aportes regulares compatíveis com a capacidade de poupança de Clarice.</p>
+
+    <h4>5. Doação dos Imóveis Pessoais com Reserva de Usufruto</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Doação</th><th>Valor</th><th>ITCMD 4%</th></tr></thead>
+        <tbody>
+          <tr><td>Apartamento Antônio → filhos</td><td>R$ 800.000</td><td>R$ 32.000</td></tr>
+          <tr><td>Apartamento Clarice → filhos</td><td>R$ 800.000</td><td>R$ 32.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="destaque">Esta doação pode ser feita gradualmente e não precisa ser imediata. Garante o direito de morar ou alugar enquanto viverem e trava o ITCMD atual (4%), protegendo contra possível majoração futura. Recomendamos avaliar o momento adequado com advogado especialista.</div>
+
+    <h4>6. Doação dos Pais de Clarice com Reserva de Usufruto</h4>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Item</th><th>Cálculo</th></tr></thead>
+        <tbody>
+          <tr><td>Patrimônio total dos pais</td><td>R$ 6.000.000</td></tr>
+          <tr><td>Quota por filho</td><td>R$ 2.000.000</td></tr>
+          <tr><td>ITCMD Minas Gerais (5%)</td><td>R$ 100.000 por filho</td></tr>
+          <tr><td>Líquido recebido por Clarice</td><td>R$ 1.900.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Quando os pais falecerem, o usufruto se extingue automaticamente <strong>sem incidência de novo ITCMD</strong>, pois o imposto já foi recolhido na doação.</p>
+  </div>
+
+  <!-- 5. CONFORMIDADE -->
+  <div class="secao" id="sec5">
+    <div class="secao-titulo"><span class="num">5</span> Conformidade</div>
+    <div class="destaque-azul">
+      Eu, Thiago Sobral Seleme, e a empresa onde trabalho, a Seleme &amp; Planejadores Associados, seguimos as definições da Planejar relativas ao Código de Ética e Responsabilidade Profissional, às regras de boas práticas que devem ser seguidas pelos Planejadores Financeiros, assim como atuamos em conformidade com todas as leis e regulamentações aplicáveis ao mercado financeiro.<br><br>
+      <strong>Thiago Sobral Seleme, CFP®</strong><br>
+      Seleme &amp; Planejadores Associados — São Paulo, 20 de maio de 2025.
+    </div>
+    <p>Na Carta de Compromisso constam:</p>
+    <ul>
+      <li>Nome, contato e qualificações do planejador, incluindo certificações;</li>
+      <li>Empresa, serviços, áreas de atuação no mercado financeiro;</li>
+      <li>Informações sobre remuneração, incluindo comissões;</li>
+      <li>Procedimentos para comunicação de conflitos de interesse;</li>
+      <li>Compromisso de confidencialidade e conformidade com a LGPD;</li>
+      <li>Responsabilidades do planejador e dos clientes;</li>
+      <li>Orientação para reclamações e controvérsias.</li>
+    </ul>
+    <div class="destaque">
+      <em>Declaramos para os devidos fins que as informações por nós disponibilizadas são verdadeiras e completas. Nós autorizamos o uso das mesmas para a elaboração do nosso planejamento financeiro e que as recomendações estarão baseadas nestas mesmas informações. Informo, ainda, que a imprecisão ou a não totalidade das informações podem resultar em recomendações ou aconselhamentos inadequados em nosso prejuízo.</em>
+    </div>
+    <div class="assinatura">
+      <div class="assinatura-campo">Antônio Fernandes — Data: ___/___/______</div>
+      <div class="assinatura-campo">Clarice Fernandes — Data: ___/___/______</div>
+    </div>
+  </div>
+
+  <!-- 6. PREMISSAS -->
+  <div class="secao" id="sec6">
+    <div class="secao-titulo"><span class="num">6</span> Premissas Utilizadas</div>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Premissa</th><th>Valor</th><th>Fonte/Justificativa</th></tr></thead>
+        <tbody>
+          <tr><td>Expectativa de vida</td><td>90 anos</td><td>Referência conservadora, acima da média IBGE</td></tr>
+          <tr><td>Horizonte — Antônio</td><td>26 anos (64 a 90)</td><td>Calculado</td></tr>
+          <tr><td>Horizonte — Clarice</td><td>30 anos (60 a 90)</td><td>Calculado</td></tr>
+          <tr><td>Taxa Selic</td><td>8,00% a.a.</td><td>Projeção Focus/BCB</td></tr>
+          <tr><td>Inflação projetada (IPCA)</td><td>4,00% a.a.</td><td>Projeção Focus/BCB</td></tr>
+          <tr><td>Taxa de retorno real</td><td>3,85% a.a.</td><td>[(1+0,08)/(1+0,04)]−1</td></tr>
+          <tr><td>Taxa financiamento imobiliário</td><td>10,00% a.a.</td><td>Dados do contrato</td></tr>
+          <tr><td>Renda anual desejada — Antônio</td><td>R$ 180.000,00</td><td>Informação do cliente</td></tr>
+          <tr><td>Renda anual desejada — Clarice</td><td>R$ 240.000,00</td><td>Informação do cliente</td></tr>
+          <tr><td>ITCMD — São Paulo</td><td>4,00%</td><td>Lei Estadual SP</td></tr>
+          <tr><td>ITCMD — Minas Gerais</td><td>5,00%</td><td>Lei Estadual MG</td></tr>
+          <tr><td>Custos sucessórios totais</td><td>~20%</td><td>Estimativa de mercado</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4>Fontes Externas Utilizadas</h4>
+    <ul>
+      <li>Receita Federal do Brasil — Tabela IRPF 2025, legislação sobre ganho de capital;</li>
+      <li>Secretaria da Fazenda do Estado de São Paulo — ITCMD;</li>
+      <li>Código Civil Brasileiro — arts. 1.658 a 1.666 (comunhão parcial), art. 1.829 (vocação hereditária);</li>
+      <li>Lei 14.803/2024 — regime de tributação de previdência complementar;</li>
+      <li>IBGE — Expectativa de vida;</li>
+      <li>Banco Central do Brasil — Focus (projeções de Selic e IPCA);</li>
+      <li>IN RFB 599/2005 — isenção de ganho de capital na venda de imóvel residencial.</li>
+    </ul>
+  </div>
+
+  <!-- 7. IMPLEMENTAÇÃO -->
+  <div class="secao" id="sec7">
+    <div class="secao-titulo"><span class="num">7</span> Implementação</div>
+    <p>Nos colocamos à disposição para aprofundar a consultoria em itens que o casal defina que deseja apoio. O custo da consultoria para implementação é de <strong>R$ 300,00/hora</strong>.</p>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Componente</th><th>Responsável</th><th>Apoio</th><th>Prazo</th></tr></thead>
+        <tbody>
+          <tr><td>Gestão Financeira</td><td>Antônio e Clarice</td><td>Planejador financeiro</td><td>Até 3 meses</td></tr>
+          <tr><td>Venda do imóvel</td><td>Antônio e Clarice</td><td>Corretor de imóveis</td><td>Até 6 meses</td></tr>
+          <tr><td>Compra dos apartamentos</td><td>Antônio e Clarice</td><td>Corretor de imóveis</td><td>Até 6 meses</td></tr>
+          <tr><td>Gestão de Ativos</td><td>Antônio e Clarice</td><td>Casa de investimentos + planejador</td><td>Até 3 meses</td></tr>
+          <tr><td>Gestão de Riscos (Seguros)</td><td>Antônio e Clarice</td><td>Corretor de seguros</td><td>Até 3 meses</td></tr>
+          <tr><td>Planejamento Tributário</td><td>Antônio e Clarice</td><td>Contador + planejador</td><td>Até 6 meses</td></tr>
+          <tr><td>Aposentadoria</td><td>Antônio e Clarice</td><td>Planejador financeiro</td><td>Até 3 meses</td></tr>
+          <tr><td>Planejamento Sucessório</td><td>Antônio e Clarice</td><td>Advogado de direito de família</td><td>Até 6 meses</td></tr>
+          <tr><td>Divórcio</td><td>Antônio e Clarice</td><td>Advogado especialista</td><td>Até 3 meses</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 8. MONITORAMENTO -->
+  <div class="secao" id="sec8">
+    <div class="secao-titulo"><span class="num">8</span> Monitoramento</div>
+    <p>A revisão periódica será feita de forma <strong>semestral nos 2 primeiros anos</strong> e <strong>anual nos anos seguintes</strong>. Custo: R$ 300,00/hora com previsão de 2 horas (±25%).</p>
+    <h4>Eventos que Podem Requerer Revisão Adicional</h4>
+    <ul>
+      <li>Nascimentos, falecimentos, casamento de Roberto;</li>
+      <li>Mudanças legais (ITCMD, tributação);</li>
+      <li>Novas demandas que possam necessitar de novo Plano Financeiro;</li>
+      <li>Revisão das premissas (Selic, IPCA, retorno real);</li>
+      <li>Acompanhamento da herança dos pais de Clarice.</li>
+    </ul>
+    <div class="destaque">Por favor, devolver uma cópia do Plano Financeiro com duas páginas rubricadas e com a declaração de recebimento assinada.</div>
+    <div class="assinatura">
+      <div class="assinatura-campo">Antônio Fernandes — Data: ___/___/______</div>
+      <div class="assinatura-campo">Clarice Fernandes — Data: ___/___/______</div>
+    </div>
+  </div>
+
+  <!-- 9. ANEXOS -->
+  <div class="secao" id="sec9">
+    <div class="secao-titulo"><span class="num">9</span> Anexos</div>
+
+    <h3>Anexo I — Planejamento de Imóveis</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Venda da casa</td><td>R$ 3.000.000,00</td></tr>
+          <tr><td>(−) Corretagem (6%)</td><td>R$ 180.000,00</td></tr>
+          <tr><td>Líquido da venda</td><td>R$ 2.820.000,00</td></tr>
+          <tr><td>(−) Apartamento Antônio</td><td>R$ 800.000,00</td></tr>
+          <tr><td>(−) Apartamento Clarice</td><td>R$ 800.000,00</td></tr>
+          <tr><td>(−) Apartamento Roberto</td><td>R$ 500.000,00</td></tr>
+          <tr><td>(−) Quitação financiamento Lígia (VP)</td><td>R$ 237.700,00</td></tr>
+          <tr><td>(−) ITCMD doação Lígia</td><td>R$ 18.000,00</td></tr>
+          <tr><td>(−) ITCMD doação Roberto</td><td>R$ 20.000,00</td></tr>
+          <tr><td>(−) IR ganho de capital (cenário otimizado)</td><td>R$ 63.900,00</td></tr>
+          <tr><td><strong>Saldo líquido remanescente</strong></td><td><strong>R$ 380.400,00</strong></td></tr>
+          <tr><td>Saldo por cônjuge (÷2)</td><td><strong>R$ 190.200,00</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Anexo II — Divisão de Bens</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Bem</th><th>Tipo</th><th>Valor total</th><th>Antônio</th><th>Clarice</th></tr></thead>
+        <tbody>
+          <tr><td>Investimentos financeiros</td><td>Comum</td><td>R$ 840.000</td><td>R$ 420.000</td><td>R$ 420.000</td></tr>
+          <tr><td>Saldo líquido venda</td><td>Comum</td><td>R$ 380.400</td><td>R$ 190.200</td><td>R$ 190.200</td></tr>
+          <tr><td>Veículo 4×4</td><td>Comum</td><td>R$ 150.000</td><td>R$ 150.000</td><td>—</td></tr>
+          <tr><td>Veículo SUV</td><td>Comum</td><td>R$ 100.000</td><td>—</td><td>R$ 100.000</td></tr>
+          <tr><td>Compensação veículos</td><td>—</td><td>—</td><td>−R$ 25.000</td><td>+R$ 25.000</td></tr>
+          <tr><td>Sala comercial</td><td>Particular</td><td>R$ 400.000</td><td>R$ 400.000</td><td>—</td></tr>
+          <tr><td>PGBL empresarial*</td><td>Em análise</td><td>R$ 520.000</td><td>R$ 520.000</td><td>—</td></tr>
+          <tr><td><strong>TOTAL</strong></td><td>—</td><td>—</td><td><strong>R$ 1.655.200</strong></td><td><strong>R$ 735.200</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:#666">*Sujeito a análise jurídica.</p>
+
+    <h3>Anexo III — Carteiras de Investimentos Sugeridas</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div>
+        <p><strong>Antônio (perfil moderado)</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Classe</th><th>%</th><th>Valor</th></tr></thead>
+            <tbody>
+              <tr><td>CDB Liquidez diária</td><td>8%</td><td>R$ 46.068</td></tr>
+              <tr><td>Poupança (casamento)</td><td>6%</td><td>R$ 35.000</td></tr>
+              <tr><td>Tesouro IPCA+</td><td>35%</td><td>R$ 205.860</td></tr>
+              <tr><td>Fundos Multimercado</td><td>30%</td><td>R$ 176.407</td></tr>
+              <tr><td>Ações / ETFs</td><td>20%</td><td>R$ 117.604</td></tr>
+              <tr><td>RF Crédito Privado</td><td>1%</td><td>R$ 4.261</td></tr>
+              <tr><td><strong>TOTAL</strong></td><td><strong>100%</strong></td><td><strong>R$ 585.200</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <p><strong>Clarice (perfil conservador)</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Classe</th><th>%</th><th>Valor</th></tr></thead>
+            <tbody>
+              <tr><td>CDB Liquidez diária</td><td>27%</td><td>R$ 169.248</td></tr>
+              <tr><td>Poupança (casamento)</td><td>6%</td><td>R$ 35.000</td></tr>
+              <tr><td>Tesouro IPCA+</td><td>40%</td><td>R$ 254.080</td></tr>
+              <tr><td>Tesouro Selic</td><td>15%</td><td>R$ 95.280</td></tr>
+              <tr><td>Fundos Renda Fixa</td><td>12%</td><td>R$ 81.592</td></tr>
+              <tr><td><strong>TOTAL</strong></td><td><strong>100%</strong></td><td><strong>R$ 635.200</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3>Anexo IV — Balanço Patrimonial Pós-Divórcio</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div>
+        <p><strong>Antônio</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ativo</th><th>Valor</th></tr></thead>
+            <tbody>
+              <tr><td>Apartamento</td><td>R$ 800.000</td></tr>
+              <tr><td>Sala comercial</td><td>R$ 400.000</td></tr>
+              <tr><td>Investimentos</td><td>R$ 585.200</td></tr>
+              <tr><td>PGBL</td><td>R$ 520.000</td></tr>
+              <tr><td>Veículo</td><td>R$ 150.000</td></tr>
+              <tr><td><strong>TOTAL</strong></td><td><strong>R$ 2.455.200</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <p><strong>Clarice</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ativo</th><th>Valor</th></tr></thead>
+            <tbody>
+              <tr><td>Apartamento</td><td>R$ 800.000</td></tr>
+              <tr><td>Investimentos</td><td>R$ 635.200</td></tr>
+              <tr><td>Veículo</td><td>R$ 100.000</td></tr>
+              <tr><td><strong>TOTAL</strong></td><td><strong>R$ 1.535.200</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3>Anexo V — Fluxo de Caixa de Antônio</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Mensal</th><th>Anual</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" style="background:#e8eef5;font-weight:bold;color:var(--azul)">RECEITAS</td></tr>
+          <tr><td>INSS (bruto)</td><td>R$ 5.000</td><td>R$ 60.000</td></tr>
+          <tr><td>Aluguel sala comercial</td><td>R$ 3.000</td><td>R$ 36.000</td></tr>
+          <tr><td>Resgate PGBL (bruto)</td><td>R$ 1.699</td><td>R$ 20.392</td></tr>
+          <tr><td><strong>Total receitas brutas</strong></td><td><strong>R$ 9.699</strong></td><td><strong>R$ 116.392</strong></td></tr>
+          <tr><td colspan="3" style="background:#e8eef5;font-weight:bold;color:var(--azul)">DESPESAS</td></tr>
+          <tr><td>Alimentação</td><td>R$ 960</td><td>R$ 11.520</td></tr>
+          <tr><td>Automóvel</td><td>R$ 1.800</td><td>R$ 21.600</td></tr>
+          <tr><td>Moradia</td><td>R$ 2.000</td><td>R$ 24.000</td></tr>
+          <tr><td>Lazer</td><td>R$ 1.275</td><td>R$ 15.300</td></tr>
+          <tr><td>Comunicação</td><td>R$ 225</td><td>R$ 2.700</td></tr>
+          <tr><td>Saúde</td><td>R$ 400</td><td>R$ 4.800</td></tr>
+          <tr><td>Seguro de vida</td><td>R$ 300</td><td>R$ 3.600</td></tr>
+          <tr><td>IR total</td><td>R$ 718</td><td>R$ 8.615</td></tr>
+          <tr><td><strong>Total despesas</strong></td><td><strong>R$ 7.678</strong></td><td><strong>R$ 92.135</strong></td></tr>
+          <tr><td><strong>SALDO</strong></td><td><strong>R$ 2.021</strong></td><td><strong>R$ 24.257</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Anexo VI — Fluxo de Caixa de Clarice</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Mensal</th><th>Anual</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" style="background:#e8eef5;font-weight:bold;color:var(--azul)">RECEITAS</td></tr>
+          <tr><td>INSS (bruto)</td><td>R$ 6.000</td><td>R$ 72.000</td></tr>
+          <tr><td>Clínica particular (bruto)</td><td>R$ 8.000</td><td>R$ 96.000</td></tr>
+          <tr><td><strong>Total receitas brutas</strong></td><td><strong>R$ 14.000</strong></td><td><strong>R$ 168.000</strong></td></tr>
+          <tr><td colspan="3" style="background:#e8eef5;font-weight:bold;color:var(--azul)">DESPESAS</td></tr>
+          <tr><td>Alimentação</td><td>R$ 800</td><td>R$ 9.600</td></tr>
+          <tr><td>Automóvel</td><td>R$ 1.200</td><td>R$ 14.400</td></tr>
+          <tr><td>Moradia</td><td>R$ 2.000</td><td>R$ 24.000</td></tr>
+          <tr><td>Lazer</td><td>R$ 1.275</td><td>R$ 15.300</td></tr>
+          <tr><td>Viagens</td><td>R$ 833</td><td>R$ 10.000</td></tr>
+          <tr><td>Comunicação</td><td>R$ 225</td><td>R$ 2.700</td></tr>
+          <tr><td>Saúde pessoal</td><td>R$ 600</td><td>R$ 7.200</td></tr>
+          <tr><td>Saúde neta</td><td>R$ 1.500</td><td>R$ 18.000</td></tr>
+          <tr><td>Condomínio Lígia</td><td>R$ 700</td><td>R$ 8.400</td></tr>
+          <tr><td>Seguro de vida</td><td>R$ 350</td><td>R$ 4.200</td></tr>
+          <tr><td>IR total</td><td>R$ 2.058</td><td>R$ 24.696</td></tr>
+          <tr><td><strong>Total despesas</strong></td><td><strong>R$ 11.541</strong></td><td><strong>R$ 138.496</strong></td></tr>
+          <tr><td><strong>SALDO</strong></td><td><strong>R$ 2.459</strong></td><td><strong>R$ 29.504</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Anexo VII — Tabela Regressiva de Previdência</h3>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Prazo de acumulação</th><th>Alíquota IR</th></tr></thead>
+        <tbody>
+          <tr><td>Até 2 anos</td><td>35%</td></tr>
+          <tr><td>2 a 4 anos</td><td>30%</td></tr>
+          <tr><td>4 a 6 anos</td><td>25%</td></tr>
+          <tr><td>6 a 8 anos</td><td>20%</td></tr>
+          <tr><td>8 a 10 anos</td><td>15%</td></tr>
+          <tr><td><strong>Acima de 10 anos</strong></td><td><strong>10%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:#666">De acordo com a Lei 14.803/24, o titular pode escolher a melhor tabela no momento do primeiro resgate.</p>
+
+    <h3>Anexo VIII — Ganho de Capital na Venda de Imóveis</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Valor de venda</td><td>R$ 3.000.000</td></tr>
+          <tr><td>(−) Corretagem</td><td>R$ 180.000</td></tr>
+          <tr><td>(−) Custo de aquisição</td><td>R$ 1.400.000</td></tr>
+          <tr><td>Ganho de capital bruto</td><td>R$ 1.420.000</td></tr>
+          <tr><td>Proporção isenta (cenário otimizado 70%)</td><td>R$ 994.000</td></tr>
+          <tr><td>Ganho tributável</td><td>R$ 426.000</td></tr>
+          <tr><td><strong>IR (15%)</strong></td><td><strong>R$ 63.900</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Anexo IX — Reserva Futura Antônio</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fonte</th><th>Cálculo</th><th>Valor presente</th></tr></thead>
+        <tbody>
+          <tr><td>INSS</td><td>R$ 60.000/ano × fator 16,244</td><td>R$ 974.640</td></tr>
+          <tr><td>Aluguel sala</td><td>R$ 36.000/ano × fator 16,244</td><td>R$ 584.784</td></tr>
+          <tr><td>PGBL líquido</td><td>R$ 520.000 × 90%</td><td>R$ 468.000</td></tr>
+          <tr><td>Investimentos</td><td>Patrimônio após partilha</td><td>R$ 585.200</td></tr>
+          <tr><td><strong>TOTAL</strong></td><td>—</td><td><strong>R$ 2.612.624</strong></td></tr>
+          <tr><td>Reserva necessária (R$ 15k/mês)</td><td>R$ 180.000 × 16,244</td><td>R$ 2.923.920</td></tr>
+          <tr><td>Déficit</td><td>—</td><td>R$ 311.296</td></tr>
+          <tr><td>Reserva necessária (custo real)</td><td>R$ 92.136 × 16,244</td><td>R$ 1.497.000</td></tr>
+          <tr><td><strong>Superávit (custo real)</strong></td><td>—</td><td><strong>R$ 1.115.624</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Anexo X — Reserva Futura Clarice</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fonte</th><th>Cálculo</th><th>Valor presente</th></tr></thead>
+        <tbody>
+          <tr><td>INSS</td><td>R$ 72.000/ano × fator 17,608</td><td>R$ 1.267.776</td></tr>
+          <tr><td>Renda clínica (10 anos)</td><td>R$ 96.000/ano × fator 8,169</td><td>R$ 784.224</td></tr>
+          <tr><td>Investimentos</td><td>Patrimônio após partilha</td><td>R$ 635.200</td></tr>
+          <tr><td><strong>TOTAL (sem herança)</strong></td><td>—</td><td><strong>R$ 2.687.200</strong></td></tr>
+          <tr><td>Reserva necessária (R$ 20k/mês)</td><td>R$ 240.000 × 17,608</td><td>R$ 4.225.920</td></tr>
+          <tr><td>Déficit (sem herança)</td><td>—</td><td>R$ 1.538.720</td></tr>
+          <tr><td>Herança estimada (líquida)</td><td>R$ 2M − ITCMD 5%</td><td>R$ 1.920.000</td></tr>
+          <tr><td><strong>Superávit (com herança)</strong></td><td>—</td><td><strong>R$ 381.280</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Anexo XI — Seguros Atuais</h3>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th></th><th>Antônio Corp.</th><th>Antônio Part.</th><th>Clarice Corp.</th></tr></thead>
+        <tbody>
+          <tr><td>Seguradora</td><td>CWB Seguros</td><td>YYZ Seguros</td><td>SAO Seguros</td></tr>
+          <tr><td>Morte</td><td>R$ 200.000</td><td>R$ 300.000</td><td>R$ 100.000</td></tr>
+          <tr><td>Morte Acidental</td><td>R$ 200.000</td><td>R$ 300.000</td><td>R$ 100.000</td></tr>
+          <tr><td>Invalidez Permanente</td><td>R$ 200.000</td><td>R$ 300.000</td><td>R$ 100.000</td></tr>
+          <tr><td>Doenças Graves</td><td>—</td><td>R$ 50.000</td><td>R$ 25.000</td></tr>
+          <tr><td>Prêmio mensal</td><td>R$ 160</td><td>R$ 300</td><td>R$ 100</td></tr>
+          <tr><td>Beneficiário</td><td>Herdeiros legais</td><td>Filhos</td><td>Herdeiros legais</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="destaque-vermelho">Após a aposentadoria, os seguros corporativos serão perdidos. Clarice ficará sem qualquer cobertura e precisa contratar novo seguro imediatamente.</div>
+
+    <h3>Anexo XII — Tabela IRPF 2025</h3>
+    <div class="table-wrap">
+      <table class="no-bold">
+        <thead><tr><th>Base de cálculo mensal (R$)</th><th>Alíquota (%)</th><th>Parcela a deduzir (R$)</th></tr></thead>
+        <tbody>
+          <tr><td>Até 2.259,20</td><td>Isento</td><td>—</td></tr>
+          <tr><td>2.259,21 a 2.826,65</td><td>7,5</td><td>169,44</td></tr>
+          <tr><td>2.826,66 a 3.751,05</td><td>15,0</td><td>381,44</td></tr>
+          <tr><td>3.751,06 a 4.664,68</td><td>22,5</td><td>662,77</td></tr>
+          <tr><td>Acima de 4.664,68</td><td>27,5</td><td>896,00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:#666">Fonte: Receita Federal do Brasil.</p>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Seleme &amp; Planejadores Associados</strong><br>
+  Thiago Sobral Seleme, CFP® · (41) 4000-3030 · thiago.seleme@selemeassociados.com<br>
+  Plano Financeiro elaborado em 2025 · Confidencial
+</footer>
+
+</body>
+</html>
